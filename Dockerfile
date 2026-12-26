@@ -1,5 +1,9 @@
 FROM debian:stable-slim
 
+ARG VERSION=1.0.0
+LABEL org.opencontainers.image.version="${VERSION}" \
+      org.opencontainers.image.source="https://github.com/brunohenriquy/nobreak-nut"
+
 # Create nut system user
 RUN groupadd -r nut && \
     useradd -r -g nut -m -s /usr/sbin/nologin nut && \
